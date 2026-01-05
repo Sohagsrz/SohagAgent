@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SohagAgent - Jarvis Protocol</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@300;400;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --primary-glow: #00f2fe;
+      --secondary-glow: #4facfe;
+      --bg-dark: #05050a;
+      --glass-bg: rgba(255, 255, 255, 0.05);
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      overflow: hidden;
+      background: radial-gradient(circle at center, #101025 0%, #05050a 100%);
+    }
+
+    .container {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Jarvis Orb */
+    .orb-wrapper {
+      position: relative;
+      width: 300px;
+      height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .orb {
+      width: 120px;
+      height: 120px;
+      background: radial-gradient(circle at 30% 30%, var(--primary-glow) 0%, var(--secondary-glow) 100%);
+      border-radius: 50%;
+      box-shadow: 0 0 60px rgba(0, 242, 254, 0.6), inset 0 0 20px rgba(255, 255, 255, 0.5);
+      z-index: 10;
+      animation: orb-pulse 4s infinite ease-in-out;
+    }
+
+    .ring {
+      position: absolute;
+      border: 1px solid rgba(0, 242, 254, 0.2);
+      border-radius: 50%;
+      animation: rotate linear infinite;
+    }
+
+    .ring-1 {
+      width: 200px;
+      height: 200px;
+      border-top: 2px solid var(--primary-glow);
+      animation-duration: 3s;
+    }
+
+    .ring-2 {
+      width: 240px;
+      height: 240px;
+      border-right: 2px solid var(--primary-glow);
+      animation-duration: 5s;
+      animation-direction: reverse;
+    }
+
+    .ring-3 {
+      width: 280px;
+      height: 280px;
+      border-left: 1px solid var(--secondary-glow);
+      animation-duration: 8s;
+    }
+
+    @keyframes rotate {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes orb-pulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+        filter: brightness(1);
+      }
+
+      50% {
+        transform: scale(1.05);
+        filter: brightness(1.3);
+        box-shadow: 0 0 100px rgba(0, 242, 254, 0.9);
+      }
+    }
+
+    /* Text Effects */
+    .status-panel {
+      margin-top: 2rem;
+      text-align: center;
+      background: var(--glass-bg);
+      padding: 1.5rem 3rem;
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      width: 80%;
+      max-width: 500px;
+    }
+
+    .agent-name {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.5rem;
+      color: var(--primary-glow);
+      letter-spacing: 4px;
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+    }
+
+    .status-text {
+      font-weight: 300;
+      letter-spacing: 1px;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .chat-container {
+      position: absolute;
+      bottom: 30px;
+      width: 90%;
+      max-width: 600px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      z-index: 20;
+    }
+
+    .chat-history {
+      height: 150px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 10px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--primary-glow) transparent;
+    }
+
+    .message {
+      padding: 10px 15px;
+      border-radius: 10px;
+      max-width: 80%;
+      font-size: 0.9rem;
+      backdrop-filter: blur(5px);
+    }
+
+    .message.agent {
+      background: rgba(0, 242, 254, 0.1);
+      border: 1px solid rgba(0, 242, 254, 0.3);
+      align-self: flex-start;
+      color: var(--primary-glow);
+    }
+
+    .message.user {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      align-self: flex-end;
+      color: #fff;
+    }
+
+    .input-wrapper {
+      display: flex;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 30px;
+      padding: 5px 20px;
+      align-items: center;
+    }
+
+    input {
+      background: transparent;
+      border: none;
+      color: #fff;
+      flex: 1;
+      padding: 10px 0;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+    }
+
+    button {
+      background: var(--primary-glow);
+      border: none;
+      color: var(--bg-dark);
+      padding: 8px 15px;
+      border-radius: 20px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      box-shadow: 0 0 15px var(--primary-glow);
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="scan-line"></div>
+  <div class="container" style="top: -50px;">
+    <div class="orb-wrapper">
+      <div class="ring ring-1"></div>
+      <div class="ring ring-2"></div>
+      <div class="ring ring-3"></div>
+      <div class="orb"></div>
+    </div>
+
+    <div class="status-panel">
+      <div class="agent-name" id="agent-name">SohagAgent</div>
+      <div class="status-text" id="status-text">INITIALIZING JARVIS PROTOCOL...</div>
+      <div class="cursor"></div>
+    </div>
+  </div>
+
+  <div class="chat-container">
+    <div class="chat-history" id="chat-history">
+      <!-- Messages will appear here -->
+    </div>
+    <div class="input-wrapper">
+      <input type="text" id="user-input" placeholder="Communicate with Jarvis..." autocomplete="off">
+      <button id="send-btn">SEND</button>
+    </div>
+  </div>
+
+  <script>
+    const { ipcRenderer } = require('electron');
+    const statusText = document.getElementById('status-text');
+    const chatHistory = document.getElementById('chat-history');
+    const userInput = document.getElementById('user-input');
+    const sendBtn = document.getElementById('send-btn');
+
+    function addMessage(text, role) {
+      const msgDiv = document.createElement('div');
+      msgDiv.className = `message ${role}`;
+      msgDiv.innerText = text;
+      chatHistory.appendChild(msgDiv);
+      chatHistory.scrollTop = chatHistory.scrollHeight;
+    }
+
+    ipcRenderer.on('status-update', (event, message) => {
+      statusText.innerText = message.toUpperCase();
+    });
+
+    ipcRenderer.on('agent-reply', (event, message) => {
+      addMessage(message, 'agent');
+    });
+
+    function sendMessage() {
+      const text = userInput.value.trim();
+      if (text) {
+        addMessage(text, 'user');
+        ipcRenderer.send('user-message', text);
+        userInput.value = '';
+      }
+    }
+
+    sendBtn.addEventListener('click', sendMessage);
+    userInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') sendMessage();
+    });
+  </script>
+</body>
+
+</html>

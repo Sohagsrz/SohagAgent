@@ -1,0 +1,10 @@
+node_modules
+dist
+.DS_Store
+*.log
+memory/session/*
+/tmp/*
+bin/mouse-click
+scripts/__pycache__
+venv*
+.env
